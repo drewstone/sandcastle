@@ -64,6 +64,14 @@ export const TOOLING_TESTS: readonly string[] = [
 ];
 
 /**
+ * Tests of community packages kept in this fork. They are not Sandcastle
+ * package tests, so they stay out of the test ratchet.
+ */
+export const COMMUNITY_PACKAGE_TESTS: readonly string[] = [
+  "packages/**/*.test.ts",
+];
+
+/**
  * Effect diagnostics that do not apply where they are reported. The language
  * service has no per-file config, so these live here. `"*"` exempts every
  * Effect diagnostic.

@@ -21,6 +21,7 @@ import {
   EFFECT_EXEMPTIONS,
   TEST_FILES,
   TOOLING_TESTS,
+  COMMUNITY_PACKAGE_TESTS,
 } from "./lint-ratchet-config.ts";
 import type { Violation } from "./lint-ratchet-core.ts";
 import { matchObjectUndefinedCount, tscErrors } from "./lint-ratchet-core.ts";
@@ -195,7 +196,8 @@ export const collectLegacyTests = async (): Promise<Violation[]> => {
       (f) =>
         TEST_FILE.test(f) &&
         !matchesAny(E2E_TESTS, f) &&
-        !matchesAny(TOOLING_TESTS, f),
+        !matchesAny(TOOLING_TESTS, f) &&
+        !matchesAny(COMMUNITY_PACKAGE_TESTS, f),
     )
     .map((file) => ({ file, rule: "ratchet/test-outside-tests" }));
 };

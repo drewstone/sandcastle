@@ -1,0 +1,38 @@
+{
+  "name": "sandcastle-tangle",
+  "version": "0.0.1",
+  "description": "Community Sandcastle sandbox provider for Tangle",
+  "type": "module",
+  "main": "./dist/index.js",
+  "types": "./dist/index.d.ts",
+  "exports": {
+    ".": {
+      "types": "./dist/index.d.ts",
+      "import": "./dist/index.js"
+    }
+  },
+  "files": [
+    "dist",
+    "README.md"
+  ],
+  "scripts": {
+    "build": "tsc -p tsconfig.json",
+    "test": "vitest run",
+    "typecheck": "tsc --noEmit -p tsconfig.json"
+  },
+  "license": "MIT",
+  "engines": {
+    "node": ">=22"
+  },
+  "peerDependencies": {
+    "@ai-hero/sandcastle": ">=0.21.0",
+    "@tangle-network/sandbox": ">=1.0.151"
+  },
+  "devDependencies": {
+    "@ai-hero/sandcastle": "file:../..",
+    "@tangle-network/sandbox": "1.0.1140",
+    "@types/node": "^25.5.0",
+    "typescript": "npm:@typescript/typescript6@6.0.2",
+    "vitest": "^3.2.0"
+  }
+}
