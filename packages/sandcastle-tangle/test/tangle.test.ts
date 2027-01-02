@@ -56,6 +56,7 @@ describe("tangle()", () => {
     });
     expect(handle.worktreePath).toBe(TANGLE_WORKTREE_PATH);
     expect(handle.sandboxId).toBe("sbx_1");
+    expect(handle.interactiveExec).toBeUndefined();
     await handle.close();
   });
 
